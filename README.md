@@ -44,6 +44,25 @@ installation, copy `custom_components/netgear_m6/` into Home Assistant's
 | [Setup](docs/setup.md) | Entities, traffic counters, polling and the single-session behavior |
 | [Local protocol](docs/protocol.md) | How the web API logs in, reads state and changes settings |
 
+## Nix
+
+The flake packages the integration for NixOS. Add it to
+`services.home-assistant.customComponents`:
+
+```nix
+{
+  inputs.netgear-m6.url = "github:pschmitt/homeassistant-netgear-m6";
+
+  # in a NixOS module
+  services.home-assistant.customComponents = [
+    inputs.netgear-m6.packages.${pkgs.stdenv.hostPlatform.system}.netgear_m6
+  ];
+}
+```
+
+Or apply `inputs.netgear-m6.overlays.default` and use
+`pkgs.home-assistant-custom-components.netgear_m6`.
+
 ## License
 
 [GPL-3.0-or-later](LICENSE).

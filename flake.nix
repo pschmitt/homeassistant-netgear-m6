@@ -1,10 +1,10 @@
 {
-  description = "Development shell for the Netgear Nighthawk M6 Home Assistant integration";
+  description = "Home Assistant custom component and development shell for the Netgear Nighthawk M6 Home Assistant integration";
 
   inputs.nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
   outputs =
-    { nixpkgs, ... }:
+    { self, nixpkgs, ... }:
     let
       forAllSystems = nixpkgs.lib.genAttrs [
         "x86_64-linux"
@@ -12,6 +12,18 @@
       ];
     in
     {
+      # pkgs.home-assistant-custom-components.netgear_m6
+      overlays.default = final: prev: {
+        home-assistant-custom-components = prev.home-assistant-custom-components // {
+          netgear_m6 = final.callPackage ./nix/package.nix { };
+        };
+      };
+
+      packages = forAllSystems (system: {
+        netgear_m6 = nixpkgs.legacyPackages.${system}.callPackage ./nix/package.nix { };
+        default = self.packages.${system}.netgear_m6;
+      });
+
       devShells = forAllSystems (
         system:
         let
