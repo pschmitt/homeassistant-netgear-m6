@@ -12,6 +12,8 @@ dev = ["pytest-homeassistant-custom-component", "ruff", "pyright"]
 
 [tool.uv]
 package = false
+# habluetooth 10 drops an attribute that the Home Assistant test harness patches.
+constraint-dependencies = ["habluetooth<10"]
 
 [tool.ruff]
 target-version = "py314"
